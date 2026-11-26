@@ -103,7 +103,7 @@ export const GUIDELINE_2_INTUSSUSCEPTION: TopicContent = {
         file: G2_FILE,
         page: 'עמ׳ 2 (+ נלסון 22 עמ׳ 907–908)',
         section: 'אבחנה רדיולוגית',
-        quote: 'שיטת האבחון המועדפת בשל רגישותה הגבוהה ... בטיחותה וזמינותה... האבחנה ב-US מתבססת על מראה אופייני = Target sign או Pseudo kidney.',
+        quote: 'שיטת האבחון המועדפת בשל רגישות גבוהה ... בטיחותה וזמינותה. ... האבחנה ב-US מתבססת על מראה אופייני = Target sign או Pseudo kidney.',
       },
     },
     {

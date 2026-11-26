@@ -7,3 +7,4 @@ android/local.properties
 .DS_Store
 *.pdf
 *.local
+tsconfig.tsbuildinfo

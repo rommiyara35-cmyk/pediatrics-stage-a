@@ -16,6 +16,10 @@ import { GUIDELINE_14_SCREEN_EXPOSURE } from './guideline14ScreenExposure';
 import { GUIDELINE_15_INFANT_CARRIERS } from './guideline15InfantCarriers';
 import { GUIDELINE_16_FUNGAL_SKIN } from './guideline16FungalSkin';
 import { GUIDELINE_17_OSTEOMYELITIS_ARTHRITIS } from './guideline17OsteomyelitisArthritis';
+import { GUIDELINE_18_ENTEROBIASIS_VERMOX } from './guideline18EnterobiasisVermox';
+import { GUIDELINE_19_ADOLESCENT_ALCOHOL } from './guideline19AdolescentAlcohol';
+import { GUIDELINE_20_GAS_PHARYNGITIS } from './guideline20GasPharyngitis';
+import { GUIDELINE_21_BREASTFEEDING_SUPPORT } from './guideline21BreastfeedingSupport';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -35,6 +39,10 @@ export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_15_INFANT_CARRIERS,
   GUIDELINE_16_FUNGAL_SKIN,
   GUIDELINE_17_OSTEOMYELITIS_ARTHRITIS,
+  GUIDELINE_18_ENTEROBIASIS_VERMOX,
+  GUIDELINE_19_ADOLESCENT_ALCOHOL,
+  GUIDELINE_20_GAS_PHARYNGITIS,
+  GUIDELINE_21_BREASTFEEDING_SUPPORT,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

@@ -98,7 +98,9 @@ export function App() {
           <h1 className="top-title">שלב א׳ ברפואת ילדים</h1>
           <p className="top-subtitle">מבוסס סילבוס אישי בלבד • מקומי וללא שרת</p>
         </div>
-        <span className="pill pill-blue">פיילוט</span>
+        <span className="pill pill-blue">
+          {READY_TOPICS.length}/{SYLLABUS_ENTRIES.length} מוכנים
+        </span>
       </header>
 
       {activeSession ? (

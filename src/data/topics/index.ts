@@ -25,6 +25,10 @@ import { GUIDELINE_23_SHORT_STATURE } from './guideline23ShortStature';
 import { GUIDELINE_24_FMF_GENETICS } from './guideline24FmfGenetics';
 import { GUIDELINE_25_HYPERTENSION } from './guideline25Hypertension';
 import { GUIDELINE_26_CHILD_DEVELOPMENT_REFERRAL } from './guideline26ChildDevelopmentReferral';
+import { NELSON_PART_1_FIELD_OF_PEDIATRICS } from './nelsonPart1FieldOfPediatrics';
+import { NELSON_PART_2_GROWTH_DEVELOPMENT } from './nelsonPart2GrowthDevelopment';
+import { NELSON_PART_3_BEHAVIORAL_PSYCHIATRY } from './nelsonPart3BehavioralPsychiatry';
+import { NELSON_PART_4_LEARNING_DEVELOPMENTAL } from './nelsonPart4LearningDevelopmental';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -53,6 +57,10 @@ export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_24_FMF_GENETICS,
   GUIDELINE_25_HYPERTENSION,
   GUIDELINE_26_CHILD_DEVELOPMENT_REFERRAL,
+  NELSON_PART_1_FIELD_OF_PEDIATRICS,
+  NELSON_PART_2_GROWTH_DEVELOPMENT,
+  NELSON_PART_3_BEHAVIORAL_PSYCHIATRY,
+  NELSON_PART_4_LEARNING_DEVELOPMENTAL,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

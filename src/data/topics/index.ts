@@ -20,6 +20,11 @@ import { GUIDELINE_18_ENTEROBIASIS_VERMOX } from './guideline18EnterobiasisVermo
 import { GUIDELINE_19_ADOLESCENT_ALCOHOL } from './guideline19AdolescentAlcohol';
 import { GUIDELINE_20_GAS_PHARYNGITIS } from './guideline20GasPharyngitis';
 import { GUIDELINE_21_BREASTFEEDING_SUPPORT } from './guideline21BreastfeedingSupport';
+import { GUIDELINE_22_HEADACHE } from './guideline22Headache';
+import { GUIDELINE_23_SHORT_STATURE } from './guideline23ShortStature';
+import { GUIDELINE_24_FMF_GENETICS } from './guideline24FmfGenetics';
+import { GUIDELINE_25_HYPERTENSION } from './guideline25Hypertension';
+import { GUIDELINE_26_CHILD_DEVELOPMENT_REFERRAL } from './guideline26ChildDevelopmentReferral';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -43,6 +48,11 @@ export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_19_ADOLESCENT_ALCOHOL,
   GUIDELINE_20_GAS_PHARYNGITIS,
   GUIDELINE_21_BREASTFEEDING_SUPPORT,
+  GUIDELINE_22_HEADACHE,
+  GUIDELINE_23_SHORT_STATURE,
+  GUIDELINE_24_FMF_GENETICS,
+  GUIDELINE_25_HYPERTENSION,
+  GUIDELINE_26_CHILD_DEVELOPMENT_REFERRAL,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

@@ -8,6 +8,10 @@ import { GUIDELINE_6_AOM } from './guideline6Aom';
 import { GUIDELINE_7_SKIN_INFECTIONS } from './guideline7SkinInfections';
 import { GUIDELINE_8_ASPLENIA } from './guideline8Asplenia';
 import { GUIDELINE_9_UTI } from './guideline9Uti';
+import { GUIDELINE_10_JAUNDICE_FOLLOWUP } from './guideline10JaundiceFollowup';
+import { GUIDELINE_11_POST_CIRCUMCISION_BLEEDING } from './guideline11PostCircumcisionBleeding';
+import { GUIDELINE_12_WELL_CHILD_CARE } from './guideline12WellChildCare';
+import { GUIDELINE_13_PULSE_OX_CCHD } from './guideline13PulseOxCchd';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -19,6 +23,10 @@ export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_7_SKIN_INFECTIONS,
   GUIDELINE_8_ASPLENIA,
   GUIDELINE_9_UTI,
+  GUIDELINE_10_JAUNDICE_FOLLOWUP,
+  GUIDELINE_11_POST_CIRCUMCISION_BLEEDING,
+  GUIDELINE_12_WELL_CHILD_CARE,
+  GUIDELINE_13_PULSE_OX_CCHD,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

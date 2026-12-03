@@ -41,6 +41,7 @@ import { NELSON_PART_14_RHEUMATIC_DISEASES } from './nelsonPart14RheumaticDiseas
 import { NELSON_PART_15_INFECTIOUS_DISEASES } from './nelsonPart15InfectiousDiseases';
 import { NELSON_PART_16_DIGESTIVE_SYSTEM } from './nelsonPart16DigestiveSystem';
 import { NELSON_PART_17_RESPIRATORY_SYSTEM } from './nelsonPart17RespiratorySystem';
+import { NELSON_PART_20_CANCER } from './nelsonPart20Cancer';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -85,6 +86,7 @@ export const READY_TOPICS: TopicContent[] = [
   NELSON_PART_15_INFECTIOUS_DISEASES,
   NELSON_PART_16_DIGESTIVE_SYSTEM,
   NELSON_PART_17_RESPIRATORY_SYSTEM,
+  NELSON_PART_20_CANCER,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

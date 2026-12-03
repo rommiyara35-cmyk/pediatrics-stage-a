@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Clock3, ChevronLeft } from 'lucide-react';
 import { SyllabusEntry, TopicContent } from '../types/content';
+import { BidiText } from './BidiText';
 
 interface SyllabusViewProps {
   entries: SyllabusEntry[];
@@ -75,12 +76,14 @@ export function SyllabusView({ entries, topicMap, onOpenTopic }: SyllabusViewPro
                 )}
               </div>
 
-              <div style={{ fontWeight: 700, marginTop: 8 }}>{entry.titleHe}</div>
+              <div style={{ fontWeight: 700, marginTop: 8 }}>
+                <BidiText text={entry.titleHe} />
+              </div>
               <div className="muted ltr" style={{ textAlign: 'right', fontSize: '0.82rem' }}>
                 {entry.titleEn}
               </div>
               <div className="muted" style={{ fontSize: '0.8rem', marginTop: 4 }}>
-                {entry.pagesInfo}
+                <BidiText text={entry.pagesInfo} />
                 {entry.chaptersCount ? ` • ${entry.chaptersCount} פרקים` : ''}
               </div>
 

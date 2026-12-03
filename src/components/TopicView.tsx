@@ -9,6 +9,7 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { AppProgressState, ClinicalCase, TopicContent } from '../types/content';
+import { BidiText } from './BidiText';
 import { SourceBadge } from './SourceBadge';
 
 interface TopicViewProps {
@@ -42,7 +43,7 @@ export function TopicView({
       <div className="card">
         <span className="pill pill-blue">{topic.number}</span>
         <h2 className="card-title" style={{ marginTop: 8 }}>
-          {topic.titleHe}
+          <BidiText text={topic.titleHe} />
         </h2>
         <div className="muted" style={{ fontSize: '0.82rem' }}>
           מקורות: {topic.sourceFiles.join(' | ')}
@@ -87,12 +88,14 @@ export function TopicView({
                 </div>
 
                 <h3 className="card-title" style={{ marginTop: 10 }}>
-                  {sec.title}
+                  <BidiText text={sec.title} />
                 </h3>
 
                 <ul className="bullet-list">
                   {sec.summaryPoints.map((pt, i) => (
-                    <li key={i}>{pt}</li>
+                    <li key={i}>
+                      <BidiText text={pt} />
+                    </li>
                   ))}
                 </ul>
 
@@ -104,7 +107,7 @@ export function TopicView({
                     <ul className="bullet-list" style={{ marginTop: 0 }}>
                       {sec.keyNumbers.map((kn, i) => (
                         <li key={i} style={{ fontSize: '0.86rem' }}>
-                          {kn}
+                          <BidiText text={kn} />
                         </li>
                       ))}
                     </ul>
@@ -114,7 +117,7 @@ export function TopicView({
                 {sec.clinicalPearl && (
                   <div className="alert-banner alert-blue" style={{ marginTop: 10 }}>
                     <strong>פנינה קלינית: </strong>
-                    {sec.clinicalPearl}
+                    <BidiText text={sec.clinicalPearl} />
                   </div>
                 )}
 
@@ -142,12 +145,14 @@ export function TopicView({
               <div className="stack">
                 {topic.conflicts.map((c, i) => (
                   <div key={i} className="alert-banner alert-orange">
-                    <div style={{ fontWeight: 700, marginBottom: 4 }}>{c.topic}</div>
+                    <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                      <BidiText text={c.topic} />
+                    </div>
                     <div>
-                      <strong>{c.sourceA}:</strong> {c.claimA}
+                      <strong>{c.sourceA}:</strong> <BidiText text={c.claimA} />
                     </div>
                     <div style={{ marginTop: 4 }}>
-                      <strong>{c.sourceB}:</strong> {c.claimB}
+                      <strong>{c.sourceB}:</strong> <BidiText text={c.claimB} />
                     </div>
                   </div>
                 ))}
@@ -160,7 +165,9 @@ export function TopicView({
               <h3 className="card-title">חסר במקורות (לא הומצאו נתונים)</h3>
               <ul className="bullet-list muted">
                 {topic.missingFromSources.map((m, i) => (
-                  <li key={i}>{m}</li>
+                  <li key={i}>
+                    <BidiText text={m} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -256,24 +263,24 @@ function CaseCard({
       </div>
 
       <h3 className="card-title" style={{ marginTop: 8 }}>
-        {clinicalCase.title}
+        <BidiText text={clinicalCase.title} />
       </h3>
 
       <div className="card-muted stack" style={{ gap: 6, fontSize: '0.9rem' }}>
         <div>
-          <strong>גיל:</strong> {clinicalCase.vignette.age}
+          <strong>גיל:</strong> <BidiText text={clinicalCase.vignette.age} />
         </div>
         <div>
-          <strong>התייצגות:</strong> {clinicalCase.vignette.presentation}
+          <strong>התייצגות:</strong> <BidiText text={clinicalCase.vignette.presentation} />
         </div>
         <div>
-          <strong>אנמנזה:</strong> {clinicalCase.vignette.history}
+          <strong>אנמנזה:</strong> <BidiText text={clinicalCase.vignette.history} />
         </div>
         <div>
-          <strong>בדיקה גופנית:</strong> {clinicalCase.vignette.exam}
+          <strong>בדיקה גופנית:</strong> <BidiText text={clinicalCase.vignette.exam} />
         </div>
         <div>
-          <strong>מעבדה ודימות:</strong> {clinicalCase.vignette.labsImaging}
+          <strong>מעבדה ודימות:</strong> <BidiText text={clinicalCase.vignette.labsImaging} />
         </div>
       </div>
 
@@ -281,7 +288,7 @@ function CaseCard({
       <div style={{ marginTop: 14 }}>
         <div style={{ fontWeight: 700, marginBottom: 6 }}>שלב 1 — אבחנה מבדלת</div>
         <p className="muted" style={{ marginTop: 0, marginBottom: 8 }}>
-          {clinicalCase.differentialPrompt}
+          <BidiText text={clinicalCase.differentialPrompt} />
         </p>
 
         <div className="stack">
@@ -305,7 +312,9 @@ function CaseCard({
                     <span className="pill pill-gray" style={{ marginLeft: 6 }}>
                       הדירוג שלך: {idx + 1}
                     </span>
-                    <strong>{item.diagnosis}</strong>
+                    <strong>
+                      <BidiText text={item.diagnosis} />
+                    </strong>
                   </div>
                   {!diffSubmitted && (
                     <div className="rank-controls">
@@ -337,10 +346,10 @@ function CaseCard({
                       דירוג מומלץ: {item.idealRank}
                     </div>
                     <div>
-                      <strong>למה מתאים:</strong> {item.fitsReason}
+                      <strong>למה מתאים:</strong> <BidiText text={item.fitsReason} />
                     </div>
                     <div style={{ marginTop: 4 }}>
-                      <strong>למה פחות מתאים / הסתייגות:</strong> {item.againstReason}
+                      <strong>למה פחות מתאים / הסתייגות:</strong> <BidiText text={item.againstReason} />
                     </div>
                     <div style={{ marginTop: 6 }}>
                       <SourceBadge source={item.source} />
@@ -374,7 +383,7 @@ function CaseCard({
             return (
               <div key={step.id} className="card-muted">
                 <div style={{ fontWeight: 600, marginBottom: 8 }}>
-                  החלטה {sIdx + 1}: {step.prompt}
+                  החלטה {sIdx + 1}: <BidiText text={step.prompt} />
                 </div>
                 <div className="stack">
                   {step.options.map((opt, oIdx) => {
@@ -396,7 +405,9 @@ function CaseCard({
                         }
                       >
                         <span className="option-letter">{['א', 'ב', 'ג', 'ד'][oIdx]}</span>
-                        <span>{opt}</span>
+                        <span>
+                          <BidiText text={opt} />
+                        </span>
                       </button>
                     );
                   })}
@@ -412,12 +423,12 @@ function CaseCard({
                       <strong>
                         {chosen === step.correctIndex ? 'החלטה נכונה: ' : 'הסבר: '}
                       </strong>
-                      {step.explanation}
+                      <BidiText text={step.explanation} />
                     </div>
                     <ul className="bullet-list" style={{ marginTop: 8 }}>
                       {step.optionExplanations.map((oe, i) => (
                         <li key={i}>
-                          <strong>{['א', 'ב', 'ג', 'ד'][i]}:</strong> {oe}
+                          <strong>{['א', 'ב', 'ג', 'ד'][i]}:</strong> <BidiText text={oe} />
                         </li>
                       ))}
                     </ul>
@@ -436,10 +447,10 @@ function CaseCard({
       {diffSubmitted && allStepsAnswered && (
         <div className="alert-banner alert-blue" style={{ marginTop: 14 }}>
           <div>
-            <strong>מעקב לאחר הטיפול:</strong> {clinicalCase.followUpSummary}
+            <strong>מעקב לאחר הטיפול:</strong> <BidiText text={clinicalCase.followUpSummary} />
           </div>
           <div style={{ marginTop: 6 }}>
-            <strong>סיבוכים עיקריים:</strong> {clinicalCase.complicationsSummary}
+            <strong>סיבוכים עיקריים:</strong> <BidiText text={clinicalCase.complicationsSummary} />
           </div>
           <button
             type="button"

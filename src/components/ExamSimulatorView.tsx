@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Timer, Play, CheckCircle2 } from 'lucide-react';
 import { ExamAttempt, MCQ, TopicContent } from '../types/content';
+import { BidiText } from './BidiText';
 import { SourceBadge } from './SourceBadge';
 
 interface ExamSimulatorViewProps {
@@ -127,7 +128,7 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
                 >
                   <CheckCircle2 size={18} color={checked ? '#007AFF' : '#AEAEB2'} />
                   <span>
-                    {t.number}: {t.titleHe} ({t.questions.length} שאלות)
+                    {t.number}: <BidiText text={t.titleHe} /> ({t.questions.length} שאלות)
                   </span>
                 </button>
               );
@@ -232,15 +233,25 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
                   </span>
                   <SourceBadge source={q.source} />
                 </div>
-                <div style={{ fontWeight: 600, marginTop: 8 }}>{q.stem}</div>
+                <div style={{ fontWeight: 600, marginTop: 8 }}>
+                  <BidiText text={q.stem} />
+                </div>
                 <div className="muted" style={{ marginTop: 6, fontSize: '0.86rem' }}>
-                  תשובתך: {chosen !== undefined ? `${LETTERS[chosen]}. ${q.options[chosen]}` : 'לא נענתה'}
+                  תשובתך:{' '}
+                  {chosen !== undefined ? (
+                    <>
+                      {LETTERS[chosen]}. <BidiText text={q.options[chosen]} />
+                    </>
+                  ) : (
+                    'לא נענתה'
+                  )}
                 </div>
                 <div style={{ marginTop: 4, fontSize: '0.86rem' }}>
-                  <strong>תשובה נכונה:</strong> {LETTERS[q.correctIndex]}. {q.options[q.correctIndex]}
+                  <strong>תשובה נכונה:</strong> {LETTERS[q.correctIndex]}.{' '}
+                  <BidiText text={q.options[q.correctIndex]} />
                 </div>
                 <div className="muted" style={{ marginTop: 6, fontSize: '0.85rem' }}>
-                  {q.explanation}
+                  <BidiText text={q.explanation} />
                 </div>
               </div>
             );
@@ -267,7 +278,9 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
       </div>
 
       <div className="card">
-        <div style={{ fontWeight: 600, marginBottom: 14 }}>{q.stem}</div>
+        <div style={{ fontWeight: 600, marginBottom: 14 }}>
+          <BidiText text={q.stem} />
+        </div>
         <div className="stack">
           {q.options.map((opt, oIdx) => (
             <button
@@ -281,7 +294,9 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
               }
             >
               <span className="option-letter">{LETTERS[oIdx]}</span>
-              <span>{opt}</span>
+              <span>
+                <BidiText text={opt} />
+              </span>
             </button>
           ))}
         </div>

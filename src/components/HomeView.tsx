@@ -1,6 +1,7 @@
 import { ArrowLeft, BookOpen, Brain, Clock, Info, Shuffle, Sparkles } from 'lucide-react';
 import { AppProgressState, MCQ, TopicContent } from '../types/content';
 import { getDueQuestions } from '../engine/srs';
+import { BidiText, formatCountHe } from './BidiText';
 
 interface HomeViewProps {
   state: AppProgressState;
@@ -76,7 +77,7 @@ export function HomeView({
             </span>
           </div>
           <h2 className="card-title" style={{ marginTop: 10 }}>
-            {activeTopic.number}: {activeTopic.titleHe}
+            {activeTopic.number}: <BidiText text={activeTopic.titleHe} />
           </h2>
           <p className="muted" style={{ marginTop: 0 }}>
             כולל שיעור מבוסס-מקור, 2 מקרים קליניים (אבחנה מבדלת + טיפול) ו-{activeTopic.questions.length} שאלות.
@@ -104,13 +105,13 @@ export function HomeView({
             </h2>
           </div>
           <span className={`pill ${dueQuestions.length > 0 ? 'pill-orange' : 'pill-gray'}`}>
-            {dueQuestions.length} ממתינות
+            {formatCountHe(dueQuestions.length, 'ממתינה', 'ממתינות')}
           </span>
         </div>
         <p className="muted" style={{ marginTop: 8 }}>
           חזרה במרווחים של 1, 3, 7, 14 ו-30 ימים.
           {priorityCount > 0 &&
-            ` יש ${priorityCount} שאלות בעדיפות עליונה (ביטחון גבוה + טעות).`}
+            ` יש ${formatCountHe(priorityCount, 'שאלה', 'שאלות')} בעדיפות עליונה (ביטחון גבוה + טעות).`}
         </p>
         <button
           type="button"
@@ -120,7 +121,7 @@ export function HomeView({
         >
           <span>
             {dueQuestions.length > 0
-              ? `תרגל ${dueQuestions.length} שאלות לחזרה היום`
+              ? `תרגל ${formatCountHe(dueQuestions.length, 'שאלה', 'שאלות')} לחזרה היום`
               : 'אין שאלות שממתינות לחזרה היום'}
           </span>
         </button>

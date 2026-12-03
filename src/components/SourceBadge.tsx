@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import { SourceCitation } from '../types/content';
+import { BidiText } from './BidiText';
 
 interface SourceBadgeProps {
   source: SourceCitation;
@@ -29,14 +30,14 @@ export function SourceBadge({ source, label = 'מקור' }: SourceBadgeProps) {
             <strong>קובץ:</strong> <span className="ltr">{source.file}</span>
           </div>
           <div>
-            <strong>עמוד / מיקום:</strong> {source.page}
+            <strong>עמוד / מיקום:</strong> <BidiText text={source.page} />
           </div>
           <div>
-            <strong>סעיף:</strong> {source.section}
+            <strong>סעיף:</strong> <BidiText text={source.section} />
           </div>
           {source.quote && (
             <div className="source-quote">
-              <strong>ציטוט מהמקור:</strong> ״{source.quote}״
+              <strong>ציטוט מהמקור:</strong> ״<BidiText text={source.quote} />״
             </div>
           )}
         </div>

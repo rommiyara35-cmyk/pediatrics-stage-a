@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { ConfidenceLevel, MCQ } from '../types/content';
+import { BidiText, formatCountHe } from './BidiText';
 import { SourceBadge } from './SourceBadge';
 
 interface QuestionSessionProps {
@@ -45,7 +46,7 @@ export function QuestionSession({
       <div className="card">
         <h2 className="card-title">הסשן הסתיים</h2>
         <p className="muted">
-          ענית על {sessionStats.total} שאלות, מתוכן {sessionStats.correct} נכונות.
+          ענית על {formatCountHe(sessionStats.total, 'שאלה', 'שאלות')}, מתוכן {sessionStats.correct} נכונות.
         </p>
         <button type="button" className="btn btn-primary btn-block" onClick={onExit}>
           חזרה למסך הבית
@@ -120,7 +121,9 @@ export function QuestionSession({
           סיווג: {current.origin === 'official' ? 'שאלת בחינה רשמית' : 'שאלה שנכתבה ע"י AI מהסילבוס'}
         </div>
 
-        <div style={{ fontSize: '1rem', fontWeight: 600, marginBottom: 14 }}>{current.stem}</div>
+        <div style={{ fontSize: '1rem', fontWeight: 600, marginBottom: 14 }}>
+          <BidiText text={current.stem} />
+        </div>
 
         {/* Confidence step BEFORE answering */}
         <div className="card-muted" style={{ marginBottom: 12 }}>
@@ -165,7 +168,9 @@ export function QuestionSession({
                 onClick={() => handleSelectOption(idx)}
               >
                 <span className="option-letter">{LETTERS[idx]}</span>
-                <span>{opt}</span>
+                <span>
+                  <BidiText text={opt} />
+                </span>
               </button>
             );
           })}
@@ -188,7 +193,7 @@ export function QuestionSession({
                     ? 'שגיאה בביטחון גבוה (תתוזמן בעדיפות עליונה לחזרה):'
                     : 'תשובה לא נכונה:'}
               </strong>{' '}
-              {current.explanation}
+              <BidiText text={current.explanation} />
             </div>
 
             <div className="card-muted" style={{ marginTop: 10 }}>
@@ -198,7 +203,7 @@ export function QuestionSession({
               <ul className="bullet-list" style={{ marginTop: 0, fontSize: '0.86rem' }}>
                 {current.distractorExplanations.map((exp, idx) => (
                   <li key={idx}>
-                    <strong>{LETTERS[idx]}:</strong> {exp}
+                    <strong>{LETTERS[idx]}:</strong> <BidiText text={exp} />
                   </li>
                 ))}
               </ul>
@@ -211,7 +216,9 @@ export function QuestionSession({
             {!isCorrect && (
               <div className="alert-banner alert-orange" style={{ marginTop: 12 }}>
                 <div style={{ fontWeight: 700, marginBottom: 4 }}>לימוד מחדש קצר (Re-teach):</div>
-                <div>{current.reteachSummary}</div>
+                <div>
+                  <BidiText text={current.reteachSummary} />
+                </div>
               </div>
             )}
 

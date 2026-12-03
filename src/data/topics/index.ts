@@ -39,6 +39,8 @@ import { NELSON_PART_12_IMMUNOLOGY } from './nelsonPart12Immunology';
 import { NELSON_PART_13_ALLERGIC_DISORDERS } from './nelsonPart13AllergicDisorders';
 import { NELSON_PART_14_RHEUMATIC_DISEASES } from './nelsonPart14RheumaticDiseases';
 import { NELSON_PART_15_INFECTIOUS_DISEASES } from './nelsonPart15InfectiousDiseases';
+import { NELSON_PART_16_DIGESTIVE_SYSTEM } from './nelsonPart16DigestiveSystem';
+import { NELSON_PART_17_RESPIRATORY_SYSTEM } from './nelsonPart17RespiratorySystem';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -81,6 +83,8 @@ export const READY_TOPICS: TopicContent[] = [
   NELSON_PART_13_ALLERGIC_DISORDERS,
   NELSON_PART_14_RHEUMATIC_DISEASES,
   NELSON_PART_15_INFECTIOUS_DISEASES,
+  NELSON_PART_16_DIGESTIVE_SYSTEM,
+  NELSON_PART_17_RESPIRATORY_SYSTEM,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

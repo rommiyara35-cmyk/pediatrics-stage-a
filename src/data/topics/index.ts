@@ -33,6 +33,10 @@ import { NELSON_PART_5_NUTRITION } from './nelsonPart5Nutrition';
 import { NELSON_PART_7_EMERGENCY_CRITICAL_CARE } from './nelsonPart7EmergencyCriticalCare';
 import { NELSON_PART_8_HUMAN_GENETICS } from './nelsonPart8HumanGenetics';
 import { NELSON_PART_9_METABOLIC_DISORDERS } from './nelsonPart9MetabolicDisorders';
+import { NELSON_PART_10_FETUS_NEONATAL } from './nelsonPart10FetusNeonatal';
+import { NELSON_PART_11_ADOLESCENT_MEDICINE } from './nelsonPart11AdolescentMedicine';
+import { NELSON_PART_12_IMMUNOLOGY } from './nelsonPart12Immunology';
+import { NELSON_PART_13_ALLERGIC_DISORDERS } from './nelsonPart13AllergicDisorders';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -69,6 +73,10 @@ export const READY_TOPICS: TopicContent[] = [
   NELSON_PART_7_EMERGENCY_CRITICAL_CARE,
   NELSON_PART_8_HUMAN_GENETICS,
   NELSON_PART_9_METABOLIC_DISORDERS,
+  NELSON_PART_10_FETUS_NEONATAL,
+  NELSON_PART_11_ADOLESCENT_MEDICINE,
+  NELSON_PART_12_IMMUNOLOGY,
+  NELSON_PART_13_ALLERGIC_DISORDERS,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

@@ -44,6 +44,10 @@ import { NELSON_PART_17_RESPIRATORY_SYSTEM } from './nelsonPart17RespiratorySyst
 import { NELSON_PART_18_CARDIOVASCULAR } from './nelsonPart18Cardiovascular';
 import { NELSON_PART_19_BLOOD } from './nelsonPart19Blood';
 import { NELSON_PART_20_CANCER } from './nelsonPart20Cancer';
+import { NELSON_PART_21_NEPHROLOGY } from './nelsonPart21Nephrology';
+import { NELSON_PART_22_UROLOGY } from './nelsonPart22Urology';
+import { NELSON_PART_23_GYNECOLOGY } from './nelsonPart23Gynecology';
+import { NELSON_PART_24_ENDOCRINE } from './nelsonPart24Endocrine';
 
 export const READY_TOPICS: TopicContent[] = [
   GUIDELINE_1_TELEMEDICINE,
@@ -91,6 +95,10 @@ export const READY_TOPICS: TopicContent[] = [
   NELSON_PART_18_CARDIOVASCULAR,
   NELSON_PART_19_BLOOD,
   NELSON_PART_20_CANCER,
+  NELSON_PART_21_NEPHROLOGY,
+  NELSON_PART_22_UROLOGY,
+  NELSON_PART_23_GYNECOLOGY,
+  NELSON_PART_24_ENDOCRINE,
 ];
 
 export const TOPIC_MAP: Record<string, TopicContent> = Object.fromEntries(

@@ -878,7 +878,7 @@ export const PART20_H2_MCQS: MCQ[] = [
       'שגוי: אמפליפיקציה של NMYC מאפיינת neuroblastoma בסיכון גבוה.',
     ],
     'Craniopharyngioma בילדים הוא לרוב מתת-סוג adamantinomatous (CTNNB1), מופיע באזור הסופרה-סלרי עם ציסטות והסתיידויות, וגורם לכשל גדילה ופגיעה בראייה.',
-    35,
+    23,
     src(
       '1373',
       '546 – Craniopharyngioma',
@@ -906,7 +906,7 @@ export const PART20_H2_MCQS: MCQ[] = [
       'שגוי: dinutuximab ו-13-cis-retinoic acid מיועדים ל-High-risk neuroblastoma לאחר השתלה.',
     ],
     'Stage MS ב-neuroblastoma (<18 חודשים, עור/כבד/מח עצם <10%, ללא מעורבות עצם) מתאפיין ברגרסיה ספונטנית ומטופל במעקב בלבד אלא אם יש פגיעה נשימתית קשה מכבד מוגדל.',
-    36,
+    35,
     src(
       '1375–1376',
       '547 – Neuroblastoma (Stage MS)',

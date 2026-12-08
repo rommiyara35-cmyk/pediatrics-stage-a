@@ -76,9 +76,9 @@ export function recordQuestionAttempt(
 
   const topicPrev = state.topicProgress[question.topicId];
   const topicNextStep = isCorrect
-    ? Math.min((topicPrev?.srsStepIndex ?? 0) + (prev ? 0 : 0), SRS_INTERVALS.length - 1)
+    ? Math.min((topicPrev?.srsStepIndex ?? 0) + (!prev ? 1 : 0), SRS_INTERVALS.length - 1)
     : 0;
-  const topicNextInterval = topicPrev?.intervalDays ?? SRS_INTERVALS[0];
+  const topicNextInterval = SRS_INTERVALS[topicNextStep];
 
   const updatedTopic: TopicProgress = {
     topicId: question.topicId,
@@ -117,7 +117,9 @@ export function markLessonSectionCompleted(
   const today = getTodayISO();
   const prev = state.topicProgress[topicId];
   const existing = prev?.completedSectionIds ?? [];
-  const nextSections = existing.includes(sectionId) ? existing : [...existing, sectionId];
+  const nextSections = existing.includes(sectionId)
+    ? existing.filter((id) => id !== sectionId)
+    : [...existing, sectionId];
   const nextStep = prev?.srsStepIndex ?? 0;
   const interval = SRS_INTERVALS[nextStep];
 

@@ -80,7 +80,7 @@ export function HomeView({
             {activeTopic.number}: <BidiText text={activeTopic.titleHe} />
           </h2>
           <p className="muted" style={{ marginTop: 0 }}>
-            כולל שיעור מבוסס-מקור, 2 מקרים קליניים (אבחנה מבדלת + טיפול) ו-{activeTopic.questions.length} שאלות.
+            כולל שיעור מבוסס-מקור, {formatCountHe(activeTopic.cases.length, 'מקרה קליני', 'מקרים קליניים')} (אבחנה מבדלת + טיפול) ו-{activeTopic.questions.length} שאלות.
           </p>
           <button
             type="button"
@@ -89,7 +89,7 @@ export function HomeView({
           >
             <BookOpen size={18} />
             <span>
-              {completedSections === 0 ? 'התחל שיעור פיילוט' : 'המשך שיעור ומקרים'}
+              {completedSections === 0 ? 'התחל שיעור' : 'המשך שיעור ומקרים'}
             </span>
           </button>
         </div>

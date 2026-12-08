@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Timer, Play, CheckCircle2 } from 'lucide-react';
 import { ExamAttempt, MCQ, TopicContent } from '../types/content';
 import { BidiText } from './BidiText';
@@ -27,6 +27,34 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
     finished: boolean;
   } | null>(null);
 
+  const savedExamRef = useRef(false);
+
+  const buildAndSaveAttempt = (exam: NonNullable<typeof activeExam>) => {
+    if (savedExamRef.current) return;
+    savedExamRef.current = true;
+    const perTopic: Record<string, { total: number; correct: number }> = {};
+    let correctCount = 0;
+
+    for (const q of exam.questions) {
+      if (!perTopic[q.topicId]) perTopic[q.topicId] = { total: 0, correct: 0 };
+      perTopic[q.topicId].total += 1;
+      if (exam.answers[q.id] === q.correctIndex) {
+        perTopic[q.topicId].correct += 1;
+        correctCount += 1;
+      }
+    }
+
+    onSaveAttempt({
+      id: `exam-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      topicIds: [...selectedTopicIds],
+      totalQuestions: exam.questions.length,
+      correctCount,
+      durationSeconds: exam.totalSeconds - exam.secondsLeft,
+      perTopic,
+    });
+  };
+
   useEffect(() => {
     if (!activeExam || activeExam.finished) return;
     const id = window.setInterval(() => {
@@ -40,6 +68,12 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
     }, 1000);
     return () => window.clearInterval(id);
   }, [activeExam?.finished, Boolean(activeExam)]);
+
+  useEffect(() => {
+    if (activeExam?.finished && !savedExamRef.current) {
+      buildAndSaveAttempt(activeExam);
+    }
+  }, [activeExam]);
 
   const toggleTopic = (id: string) => {
     setSelectedTopicIds((prev) =>
@@ -60,6 +94,7 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
     }
     const chosen = shuffled.slice(0, Math.min(questionLimit, shuffled.length));
     const totalSeconds = minutesPerExam * 60;
+    savedExamRef.current = false;
     setActiveExam({
       questions: chosen,
       answers: {},
@@ -72,28 +107,7 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
 
   const finishExam = () => {
     if (!activeExam || activeExam.finished) return;
-    const perTopic: Record<string, { total: number; correct: number }> = {};
-    let correctCount = 0;
-
-    for (const q of activeExam.questions) {
-      if (!perTopic[q.topicId]) perTopic[q.topicId] = { total: 0, correct: 0 };
-      perTopic[q.topicId].total += 1;
-      if (activeExam.answers[q.id] === q.correctIndex) {
-        perTopic[q.topicId].correct += 1;
-        correctCount += 1;
-      }
-    }
-
-    onSaveAttempt({
-      id: `exam-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      topicIds: [...selectedTopicIds],
-      totalQuestions: activeExam.questions.length,
-      correctCount,
-      durationSeconds: activeExam.totalSeconds - activeExam.secondsLeft,
-      perTopic,
-    });
-
+    buildAndSaveAttempt(activeExam);
     setActiveExam((prev) => (prev ? { ...prev, finished: true } : null));
   };
 
@@ -115,7 +129,21 @@ export function ExamSimulatorView({ readyTopics, onSaveAttempt }: ExamSimulatorV
             מבחן עם טיימר וללא משוב מיידי — הציון, הפירוט לפי נושא והסברי המקור מוצגים בסיום.
           </p>
 
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>בחירת נושאים מוכנים:</div>
+          <div className="row-between" style={{ marginBottom: 8 }}>
+            <span style={{ fontWeight: 600 }}>בחירת נושאים מוכנים ({selectedTopicIds.length}/{readyTopics.length}):</span>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              style={{ padding: '4px 10px', fontSize: '0.82rem' }}
+              onClick={() =>
+                setSelectedTopicIds((prev) =>
+                  prev.length === readyTopics.length ? [] : readyTopics.map((t) => t.id)
+                )
+              }
+            >
+              {selectedTopicIds.length === readyTopics.length ? 'נקה הכול' : 'בחר הכול'}
+            </button>
+          </div>
           <div className="stack" style={{ marginBottom: 14 }}>
             {readyTopics.map((t) => {
               const checked = selectedTopicIds.includes(t.id);

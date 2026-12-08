@@ -21,6 +21,7 @@ export function ProgressView({
 }: ProgressViewProps) {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const handleExport = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -122,18 +123,20 @@ export function ProgressView({
                   <td>{t.missingFromSources.length} פריטים מסומנים</td>
                 </tr>
               ))}
-              <tr>
-                <td>
-                  <strong>שאר הסילבוס</strong>
-                  <div className="muted" style={{ fontSize: '0.78rem' }}>
-                    {entries.length - readyTopics.length} נושאים (25 הנחיות + 29 חלקי נלסון)
-                  </div>
-                </td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td>ממתין לשלב 3 לאחר אישור הפיילוט</td>
-              </tr>
+              {entries.length - readyTopics.length > 0 && (
+                <tr>
+                  <td>
+                    <strong>שאר הסילבוס</strong>
+                    <div className="muted" style={{ fontSize: '0.78rem' }}>
+                      {entries.length - readyTopics.length} נושאים בהכנה
+                    </div>
+                  </td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>0</td>
+                  <td>טרם הושלם</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -164,18 +167,39 @@ export function ProgressView({
             onChange={handleImport}
           />
 
-          <button
-            type="button"
-            className="btn btn-ghost btn-block"
-            style={{ color: 'var(--red)' }}
-            onClick={() => {
-              onResetState();
-              setStatusMsg('נתוני ההתקדמות המקומיים אופסו.');
-            }}
-          >
-            <RotateCcw size={17} />
-            <span>איפוס התקדמות מקומית</span>
-          </button>
+          {!confirmReset ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-block"
+              style={{ color: 'var(--red)' }}
+              onClick={() => setConfirmReset(true)}
+            >
+              <RotateCcw size={17} />
+              <span>איפוס התקדמות מקומית</span>
+            </button>
+          ) : (
+            <div className="row-gap">
+              <button
+                type="button"
+                className="btn btn-primary btn-block"
+                style={{ background: 'var(--red)', borderColor: 'var(--red)' }}
+                onClick={() => {
+                  onResetState();
+                  setConfirmReset(false);
+                  setStatusMsg('נתוני ההתקדמות המקומיים אופסו.');
+                }}
+              >
+                <span>אישור איפוס מלא</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-block"
+                onClick={() => setConfirmReset(false)}
+              >
+                <span>ביטול</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {statusMsg && (
